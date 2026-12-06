@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedenk. Ontwerp. Bouw. – bestanden</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:46em;margin:0 auto;padding:1.2em;color:#162d2c;background:#fff}
+h1{font-size:1.5em;margin:.2em 0} .label{color:#24766b;font-weight:700;font-size:.8em;letter-spacing:.06em}
+a{color:#17665b} li{margin:.45em 0} .bestand{border:1px solid #d6e0dc;border-radius:8px;padding:.7em .9em;margin:.7em 0}
+.bestand b{display:block;margin-bottom:.3em} button,.knop{font:inherit;background:#24766b;color:#fff;border:0;border-radius:6px;padding:.45em .9em;margin:.2em .4em .2em 0;text-decoration:none;display:inline-block;cursor:pointer}
+pre{background:#f3f6f5;border-radius:6px;padding:.8em;overflow:auto;font-size:.85em;max-height:28em} .grijs{color:#596b69;font-size:.9em}
+</style></head><body>
+<div class="label">BEDENK / ONTWERP / BOUW</div><h1 id="titel">Bestanden bij het boek</h1><div id="inhoud">Laden…</div>
+<script>
+const TITELS = {"01": "Telefoonstandaard", "02": "Headsetstandaard", "03": "Bureau-organizer", "04": "Kapstok van hout en aluminium", "05": "Mechanische schuifpuzzel", "06": "Houten lichtblok", "07": "Zenuwspiraal", "08": "Lichtgevend naambord", "09": "Geheime puzzelkist", "10": "Bewegend kunstwerk", "11": "Elastiekaangedreven raceauto", "12": "Verstelbare bureaulamp", "13": "Industriële koperlamp", "14": "Eigen gereedschapskist", "15": "Modulair gereedschapsbord", "16": "Werkende tandwielkast", "17": "Mechanische knikkerbaan", "18": "Gaming-dock", "19": "Mechanisch irisdiafragma", "20": "Eigen designlamp", "21": "Mechanische bureauarm", "22": "Reactiesnelheidsspel", "23": "Ledmatrixklok", "24": "Infinity mirror", "25": "Elektronische puzzelkluis", "26": "Eigen weerstation", "27": "Slimme plantenverzorging", "28": "Programmeerbaar bedieningspaneel", "29": "Bluetooth-speaker", "30": "Mechanische flipperkast", "31": "Robotarm", "32": "Gemotoriseerde knikkerbaan", "33": "Modulaire lichtwand", "34": "Mechanische automaat", "35": "Bestuurbare terreinwagen", "36": "Elektronische flipperkast", "37": "Werkende mechanische klok", "38": "Slim miniatuurhuis", "39": "Eigen arcadekast", "40": "Mijn eigen uitvinding", "41": "Tekenrobot", "42": "Kruk met pen-en-gatverbindingen", "43": "Slimme bureauventilator", "44": "USB-energiemeter", "45": "Loopmachine met Jansen-benen", "46": "Wifi-weerstation", "47": "Insectenhotel voor wilde bijen", "48": "Theaterprop: de geheime kist", "49": "Aluminium bakje met popnagels"};
+const VAST = {"22": ["22_reactiespel.ino"], "23": ["23_ledmatrixklok.ino"], "25": ["25_puzzelkluis.ino"], "26": ["26_weerstation.ino"], "27": ["27_plantenverzorging.ino"], "28": ["28_bedieningspaneel.ino"], "31": ["31_robotarm.ino"], "33": ["33_lichtwand.ino"], "35": ["35_terreinwagen.ino"], "36": ["36_flipperkast.ino"], "38": ["38_miniatuurhuis.ino"], "41": ["41_tekenrobot.ino", "41_B_motorbeugel.scad", "41_B_motorbeugel.stl", "41_C_wiel.scad", "41_C_wiel.stl", "41_D_penhouder.scad", "41_D_penhouder.stl"], "43": ["43_ventilator.ino", "43_D_draaiblok.scad", "43_D_draaiblok.stl", "43_F_sensorhouder.scad", "43_F_sensorhouder.stl", "43_H_elektronicakast.scad", "43_H_elektronicakast.stl"], "44": ["44_energiemeter.ino", "44_A_onderbak.scad", "44_A_onderbak.stl"], "46": ["46_weerstation.ino", "46_B_elektronicabak.scad", "46_B_elektronicabak.stl", "46_C_deksel.scad", "46_C_deksel.stl", "46_D_sensortoren.scad", "46_D_sensortoren.stl", "46_G_kabelbrug.scad", "46_G_kabelbrug.stl", "46_H_dakje.scad", "46_H_dakje.stl"], "48": ["48_geheime_kist.ino", "48_F_grendel.scad", "48_F_grendel.stl"], "00": ["00_behuizing_elektronica.scad", "00_behuizing_elektronica_bak.stl", "00_behuizing_elektronica_deksel.stl", "00_passingsproef.scad", "00_passingsproef.stl"], "45": ["45_D_kruk_m_15.scad", "45_D_kruk_m_15.stl", "45_E_stang_j_50.scad", "45_E_stang_j_50.stl", "45_F_bovendriehoek_bde.scad", "45_F_bovendriehoek_bde.stl", "45_G_stang_k_61_9.scad", "45_G_stang_k_61_9.stl", "45_H_stang_c_39_3.scad", "45_H_stang_c_39_3.stl", "45_I_stang_f_39_4.scad", "45_I_stang_f_39_4.stl", "45_J_voetdriehoek_ghi.scad", "45_J_voetdriehoek_ghi.stl"]};   // bestanden zoals ze bij het maken van de site in de map stonden (reserve)
+const UITLEG = {ino:'Arduino-code: kopieer of download en open in de Arduino IDE.', stl:'Printbestand: open in Bambu Studio (Mac) of Bambu Handy.',
+  '3mf':'Printbestand: open in Bambu Studio.', scad:'OpenSCAD-model: maten aanpassen in OpenSCAD, daarna exporteren als STL.', pdf:'PDF', txt:'Tekst'};
+const p = new URLSearchParams(location.search).get('project');
+const inhoud = document.getElementById('inhoud');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function lijst(nr){
+  // Probeer de actuele inhoud van de map via GitHub; lukt dat niet, gebruik de vaste lijst.
+  if(location.hostname.endsWith('github.io')) try{
+    const user = location.hostname.split('.')[0]; const repo = location.pathname.split('/').filter(Boolean)[0] || (user + '.github.io');
+    const ac = new AbortController(); setTimeout(()=>ac.abort(), 4000);
+    const r = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${nr}`, {signal: ac.signal});
+    if(r.ok){ const j = await r.json(); return j.filter(x=>x.type==='file').map(x=>x.name); }
+    if(r.status===404) return [];
+  }catch(e){}
+  return VAST[nr] || [];
+}
+async function toon(nr){
+  document.getElementById('titel').textContent = `Project ${nr}` + (TITELS[nr] ? ` – ${TITELS[nr]}` : '');
+  const namen = (await lijst(nr)).filter(n=>!n.startsWith('.') && n!=='README.md')
+    .sort((a,b)=>{const o={ino:0,stl:1,'3mf':1,scad:2}; const ea=a.split('.').pop(), eb=b.split('.').pop(); return ((o[ea]??3)-(o[eb]??3)) || a.localeCompare(b);});
+  if(!namen.length){ inhoud.innerHTML = '<p>Voor dit project zijn (nog) geen bestanden. Alles wat je nodig hebt, staat in het boek.</p><p><a href="./">Alle projecten</a></p>'; return; }
+  inhoud.innerHTML = '';
+  for(const n of namen){
+    const ext = n.split('.').pop().toLowerCase(); const url = `${nr}/${encodeURIComponent(n)}`;
+    const div = document.createElement('div'); div.className = 'bestand';
+    div.innerHTML = `<b>${esc(n)}</b><div class="grijs">${UITLEG[ext]||''}</div><a class="knop" href="${url}" download>Download</a>`;
+    if(['ino','scad','txt'].includes(ext)){
+      const b1 = document.createElement('button'); b1.textContent = 'Toon code'; const b2 = document.createElement('button'); b2.textContent = 'Kopieer';
+      const pre = document.createElement('pre'); pre.hidden = true;
+      const laad = async()=>{ if(!pre.textContent){ pre.textContent = await (await fetch(url)).text(); } };
+      b1.onclick = async()=>{ await laad(); pre.hidden = !pre.hidden; };
+      b2.onclick = async()=>{ await laad(); try{ await navigator.clipboard.writeText(pre.textContent); b2.textContent='Gekopieerd'; }catch(e){ pre.hidden=false; } };
+      div.append(b1, b2, pre);
+    }
+    inhoud.append(div);
+  }
+  inhoud.insertAdjacentHTML('beforeend','<p class="grijs">Vind je een fout? Schrijf hem op de verbeterlijst achter in het boek.</p><p><a href="./">Alle projecten</a></p>');
+}
+function overzicht(){
+  let h = '<p>Kies een project. In het boek staat bij elk project een QR-code die meteen naar de goede pagina gaat.</p><ul>';
+  h += '<li><a href="?project=00">00 – Algemeen: passingsproef en behuizing voor elektronica</a></li>';
+  for(const [nr,t] of Object.entries(TITELS)) h += `<li><a href="?project=${nr}">${nr} – ${esc(t)}</a></li>`;
+  inhoud.innerHTML = h + '</ul>';
+}
+p ? toon(p.padStart(2,'0')) : overzicht();
+</script></body></html>
