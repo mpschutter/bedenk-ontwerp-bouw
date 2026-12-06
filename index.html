@@ -22,9 +22,8 @@ async function lijst(nr){
   if(location.hostname.endsWith('github.io')) try{
     const user = location.hostname.split('.')[0]; const repo = location.pathname.split('/').filter(Boolean)[0] || (user + '.github.io');
     const ac = new AbortController(); setTimeout(()=>ac.abort(), 4000);
-    const r = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${nr}`, {signal: ac.signal});
-    if(r.ok){ const j = await r.json(); return j.filter(x=>x.type==='file').map(x=>x.name); }
-    if(r.status===404) return [];
+    const r = await fetch(`https://api.github.com/repos/${user}/${repo}/contents/`, {signal: ac.signal});
+    if(r.ok){ const j = await r.json(); return j.filter(x=>x.type==='file' && x.name.startsWith(nr + '_')).map(x=>x.name); }
   }catch(e){}
   return VAST[nr] || [];
 }
@@ -35,7 +34,7 @@ async function toon(nr){
   if(!namen.length){ inhoud.innerHTML = '<p>Voor dit project zijn (nog) geen bestanden. Alles wat je nodig hebt, staat in het boek.</p><p><a href="./">Alle projecten</a></p>'; return; }
   inhoud.innerHTML = '';
   for(const n of namen){
-    const ext = n.split('.').pop().toLowerCase(); const url = `${nr}/${encodeURIComponent(n)}`;
+    const ext = n.split('.').pop().toLowerCase(); const url = encodeURIComponent(n);
     const div = document.createElement('div'); div.className = 'bestand';
     div.innerHTML = `<b>${esc(n)}</b><div class="grijs">${UITLEG[ext]||''}</div><a class="knop" href="${url}" download>Download</a>`;
     if(['ino','scad','txt'].includes(ext)){
