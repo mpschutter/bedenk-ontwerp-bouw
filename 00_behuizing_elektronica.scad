@@ -41,13 +41,13 @@ module bak() {
         translate([wand, wand, bodem]) rblok(binnen_l, binnen_b, binnen_h + 1, max(hoek_r - wand, 1));
       }
       // schroefbussen in de hoeken voor het deksel (M3, gat 2,5 mm)
-      for (x = [wand + 5, buiten_l - wand - 5], y = [wand + 5, buiten_b - wand - 5])
+      for (x = [wand + 4.5, buiten_l - wand - 4.5], y = [wand + 4.5, buiten_b - wand - 4.5])
         translate([x, y, 0]) cylinder(h = binnen_h + bodem, d = 10);
       if (uno) for (g = gaten)
         translate([wand + uno_x + g[0], wand + uno_y + g[1], bodem - 0.01]) cylinder(h = bus_h, d = 6.5);
      }
     }
-    for (x = [wand + 5, buiten_l - wand - 5], y = [wand + 5, buiten_b - wand - 5])
+    for (x = [wand + 4.5, buiten_l - wand - 4.5], y = [wand + 4.5, buiten_b - wand - 4.5])
       translate([x, y, bodem + 4]) cylinder(h = binnen_h, d = 2.5);
     if (uno) for (g = gaten)
       translate([wand + uno_x + g[0], wand + uno_y + g[1], bodem - 1]) cylinder(h = bus_h + 2, d = 2.8);
@@ -63,10 +63,11 @@ module bak() {
 module deksel() {
   difference() {
     rblok(buiten_l, buiten_b, 3, hoek_r);
-    for (x = [wand + 5, buiten_l - wand - 5], y = [wand + 5, buiten_b - wand - 5])
+    for (x = [wand + 4.5, buiten_l - wand - 4.5], y = [wand + 4.5, buiten_b - wand - 4.5])
       translate([x, y, -1]) cylinder(h = 5, d = 3.4);
   }
 }
 
-bak();
-translate([0, buiten_b + 10, 0]) deksel();
+onderdeel = "beide";   // "bak", "deksel" of "beide"
+if (onderdeel != "deksel") bak();
+if (onderdeel != "bak") translate([0, onderdeel == "beide" ? buiten_b + 10 : 0, 0]) deksel();

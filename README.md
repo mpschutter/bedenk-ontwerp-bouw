@@ -1,3 +1,3 @@
 # Bedenk. Ontwerp. Bouw. – bestanden
 
-Arduino-code en printbestanden bij het werkplaatshandboek. Elke map heet naar het projectnummer (00 = algemeen). Zet nieuwe of verbeterde bestanden gewoon in de juiste map: de pagina toont ze automatisch.
+Arduino-code en printbestanden bij het werkplaatshandboek. Alle bestanden staan in deze ene map. De naam begint met het projectnummer (00 = algemeen), bijvoorbeeld 12_tandwiel.stl. Upload nieuwe of verbeterde bestanden met zo'n naam: de pagina toont ze automatisch bij het juiste project.
